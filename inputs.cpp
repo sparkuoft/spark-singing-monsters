@@ -108,6 +108,9 @@ void inputs_init() {
   for (int i = 0; i < NUM_TRACKS; i++) {
     gpio_init(&track_buttons[i]);
   }
+
+  Event e = {.type = EVT_MODE_CHANGED, .id = 0, .value = mode_switch.stable};
+  event_queue_push(&e);
 }
 
 void inputs_loop() {

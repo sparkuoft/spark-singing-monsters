@@ -60,9 +60,7 @@ Mode mode_recording(Mode mode, Event current_event, Track tracks[]) {
     track_queue_overwrite(tracks);
     mode = MODE_RECORD;  // when event is changed, update tracks array
     Serial.printf("Mode (in mode rec func): Recording\n");
-  }
-
-  else if (current_event.type == EVT_MODE_CHANGED) {
+  } else if (current_event.type == EVT_MODE_CHANGED && current_event.value == MODE_RECORD) {
     tracks[TrackID].state = TRACK_PLAYING;
     track_queue_overwrite(tracks);
     mode = MODE_PLAYBACK;
@@ -102,9 +100,7 @@ Mode mode_playing(Mode mode, Event current_event, Track tracks[]) {
     // Serial.printf("*drums/piano/cymbal/violin* unmuted. Press 1 of 4 buttons
     // to mute/unmute an instrument, or flip to record mode to record an
     // instrument\n");
-  }
-
-  else if (current_event.type == EVT_MODE_CHANGED) {
+  } else if (current_event.type == EVT_MODE_CHANGED && current_event.value == MODE_PLAYBACK) {
     tracks[TrackID].state = TRACK_RECORDING;
     track_queue_overwrite(tracks);
     mode = MODE_RECORD;
