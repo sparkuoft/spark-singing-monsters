@@ -28,10 +28,8 @@
 #define PIN_BUTTON_PERCUSSION 14
 #define PIN_OLED_SDA 26
 #define PIN_OLED_SCL 27
-
 #define PIN_BUTTON_RESET 15
 #define PIN_LED_TRACK 16
-
 // etc.
 
 // ----- Enums ------

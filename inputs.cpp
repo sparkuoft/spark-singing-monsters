@@ -108,6 +108,9 @@ void inputs_init() {
   for (int i = 0; i < NUM_TRACKS; i++) {
     gpio_init(&track_buttons[i]);
   }
+
+  Event e = {.type = EVT_MODE_CHANGED, .id = 0, .value = mode_switch.stable};
+  event_queue_push(&e);
 }
 
 void inputs_loop() {
@@ -123,12 +126,12 @@ void inputs_loop() {
   }
 
   if (gpio_poll(&percussion_button) && percussion_button.stable) {
-    Event e = {.type = EVT_BUTTON_PRESSED, .id = 67, .value = 0}; // MAGIC NUMBER 
+    Event e = {.type = EVT_BUTTON_PERCUSSION, .id = 0, .value = 0}; // MAGIC NUMBER 
     event_queue_push(&e);
   }
 
   if (gpio_poll(&reset_button) && reset_button.stable) {
-    Event e = {.type = EVT_BUTTON_PRESSED, .id = 78, .value = 0}; // MAGIC NUMBER 
+    Event e = {.type = EVT_BUTTON_RESET, .id = 0, .value = 0}; // MAGIC NUMBER 
     event_queue_push(&e);
   }
 
@@ -139,7 +142,7 @@ void inputs_loop() {
 
   for (int i = 0; i < NUM_TRACKS; i++) {
     if (gpio_poll(&track_buttons[i]) && track_buttons[i].stable) {
-      Event e = {.type = EVT_BUTTON_PRESSED, .id = i, .value = 0};
+      Event e = {.type = EVT_BUTTON_TRACKS, .id = i, .value = 0};
       event_queue_push(&e);
     }
   }

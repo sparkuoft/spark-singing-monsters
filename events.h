@@ -7,7 +7,9 @@
 
 typedef enum {
   EVT_NONE,
-  EVT_BUTTON_PRESSED, // id = track/button index
+  EVT_BUTTON_TRACKS, // id = track/button index
+  EVT_BUTTON_PERCUSSION, 
+  EVT_BUTTON_RESET, 
   EVT_MODE_CHANGED, // value = Mode
   EVT_ENCODER,
   EVT_SD_READ,
