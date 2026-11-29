@@ -2,7 +2,11 @@
 #include "config.h"
 #include "controller.h"
 #include "inputs.h"
+<<<<<<< HEAD
 #include "leds.h"
+=======
+#include "oled.h"
+>>>>>>> ece1-26-11-11-oled
 // Include the other random files for subteam tasks
 
 typedef struct {
@@ -18,8 +22,13 @@ typedef struct {
 
 static const Task tasks[] = {
   {"controller", controller_init, controller_loop, 10, 4096, 2, 1},
+<<<<<<< HEAD
   {"inputs", inputs_init, inputs_loop, 5, 4096, 3, 1},
   {"leds", leds_init, leds_loop, 10, 4096, 1, 1},
+=======
+  {"inputs", inputs_init, inputs_loop, 5, 4096, 3, 1}
+  {"oled", oled_init, oled_loop, 20, 4096, 4, 1}
+>>>>>>> ece1-26-11-11-oled
   // Add other subteam tasks here;
 };
 

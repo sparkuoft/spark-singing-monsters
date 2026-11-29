@@ -19,7 +19,7 @@ static Input track_buttons[NUM_TRACKS] = {
 };
 static Input encoder_button = {PIN_ENCODER_BUTTON};
 static Input percussion_button = {PIN_BUTTON_PERCUSSION};
-static Input reset_button = {PIN_BUTTON_RESET}
+static Input reset_button = {PIN_BUTTON_RESET};
 static Input mode_switch = {PIN_SWITCH_MODE};
 
 // ----- Helper functions -----
