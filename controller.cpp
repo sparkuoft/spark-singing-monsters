@@ -17,7 +17,7 @@ void volume_encoder(Mode mode, Event current_event, Track tracks[]) {
 }
 
 Mode mode_recording(Mode mode, Event current_event, Track tracks[]) {
-  if (current_event.type == EVT_BUTTON_PRESSED) {  // check id of value
+  if (current_event.type == EVT_BUTTON_TRACKS) {  // check id of value
     int TrackID = current_event.id;
     // check instrument type: change state of that instrument to recording
     if (current_event.id == 0) {
@@ -91,7 +91,7 @@ Mode mode_recording(Mode mode, Event current_event, Track tracks[]) {
 }
 
 Mode mode_playing(Mode mode, Event current_event, Track tracks[]) {
-  if (current_event.type == EVT_BUTTON_PRESSED) {
+  if (current_event.type == EVT_BUTTON_TRACKS) {
     int TrackID = current_event.id;
     tracks[TrackID].state = TRACK_PLAYING;
     track_queue_overwrite(tracks);
@@ -109,7 +109,6 @@ Mode mode_playing(Mode mode, Event current_event, Track tracks[]) {
     // to mute/unmute an instrument, or flip to record mode to record an
     // instrument\n");
   } else if (current_event.type == EVT_MODE_CHANGED && current_event.value == MODE_PLAYBACK) {
-    tracks[TrackID].state = TRACK_RECORDING;
     track_queue_overwrite(tracks);
     mode = MODE_RECORD;
     Serial.printf("Mode (in func): Switching to Recording\n");
