@@ -17,8 +17,8 @@ void volume_encoder(Mode mode, Event current_event, Track tracks[]) {
 }
 
 Mode mode_recording(Mode mode, Event current_event, Track tracks[]) {
-  int TrackID = current_event.id;
   if (current_event.type == EVT_BUTTON_PRESSED) {  // check id of value
+    int TrackID = current_event.id;
     // check instrument type: change state of that instrument to recording
     if (current_event.id == 0) {
       Serial.printf("Event (in mode rec func) 0: type %d, id %u, value %d\n",
@@ -61,7 +61,11 @@ Mode mode_recording(Mode mode, Event current_event, Track tracks[]) {
     mode = MODE_RECORD;  // when event is changed, update tracks array
     Serial.printf("Mode (in mode rec func): Recording\n");
   } else if (current_event.type == EVT_MODE_CHANGED && current_event.value == MODE_RECORD) {
-    tracks[TrackID].state = TRACK_PLAYING;
+    for (int i = 0; i < NUM_TRACKS; i++) {
+      if (tracks[i].state == TRACK_RECORDING) {
+        tracks[i].state = TRACK_PLAYING;
+      }
+    }
     track_queue_overwrite(tracks);
     mode = MODE_PLAYBACK;
     Serial.printf("Mode (in func): Switching to Playing due to Button Press\n");
@@ -71,7 +75,11 @@ Mode mode_recording(Mode mode, Event current_event, Track tracks[]) {
     // instrument or flip to record mode on instrument\n");
 
   } else if (current_event.type == EVT_MIC_TIMEOUT) {
-    tracks[TrackID].state = TRACK_PLAYING;
+    for (int i = 0; i < NUM_TRACKS; i++) {
+      if (tracks[i].state == TRACK_RECORDING) {
+        tracks[i].state = TRACK_PLAYING;
+      }
+    }
     track_queue_overwrite(tracks);
     mode = MODE_PLAYBACK;
     Serial.printf("Mode (in func): Switching to Playing due to MIC TIMEOUT\n");
@@ -83,8 +91,8 @@ Mode mode_recording(Mode mode, Event current_event, Track tracks[]) {
 }
 
 Mode mode_playing(Mode mode, Event current_event, Track tracks[]) {
-  int TrackID = current_event.id;
   if (current_event.type == EVT_BUTTON_PRESSED) {
+    int TrackID = current_event.id;
     tracks[TrackID].state = TRACK_PLAYING;
     track_queue_overwrite(tracks);
     mode = MODE_PLAYBACK;
