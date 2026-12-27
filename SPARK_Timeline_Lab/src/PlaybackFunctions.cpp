@@ -26,7 +26,18 @@ Result updateSoundProduction(SoundProduction& s) {
     (void)s; return Result::NotImplemented;
 }
 Result getPlaybackStatus(const SoundProduction& s, PlaybackStatus& out) {
-    (void)s; (void)out; return Result::NotImplemented;
+    out.state = s.state;
+    out.loop = s.loop;
+    out.positionMs = s.positionMs;
+    out.lengthMs = s.timeline.lengthMs;
+    out.cycle = s.cycle;
+    for (std::size_t i = 0; i < TRACK_COUNT; ++i) {
+        out.muted[i] = s.muted[i];
+    }
+    out.recording = s.recording.active;
+    out.pendingCommit = s.recording.pendingCommit;
+    out.droppedNotifications = s.notifications.dropped;
+    return Result::Ok;
 }
 Result readPlaybackEvent(SoundProduction& s, PlaybackEvent& out) {
     (void)s; (void)out; return Result::NotImplemented;

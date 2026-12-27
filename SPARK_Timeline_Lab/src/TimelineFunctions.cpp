@@ -20,11 +20,17 @@ Result clearTimeline(SoundProduction& sound) {
     //    Do not call a speaker/motor function: this is a data-only operation.
     return Result::Ok;
 }
-
 Result clearTrack(SoundProduction& sound, Track track) {
-    // TODO Sidney, after the example: validate track, check BUSY, clear ONE count.
-    (void)sound; (void)track;
-    return Result::NotImplemented;
+    if (validTrack(track) == false){
+        return Result::InvalidTrack;
+    }
+
+    if (sound.state == State::Playing || sound.recording.active || sound.recording.pendingCommit) {
+        return Result::Busy;
+    }
+
+    sound.timeline.tracks[indexOf(track)].count = 0;
+    return Result::Ok;
 }
 Result setTimelineDuration(SoundProduction& sound, Ms durationMs) {
     // TODO: stopped-only; positive <= MAX_LOOP_MS; reject cutting existing events.
